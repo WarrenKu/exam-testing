@@ -18,7 +18,7 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; padding: clamp(14px, 4vw, 42px) 16px 54px; min-height: 100vh; color: var(--ink);
+      margin: 0; padding: clamp(14px, 4vw, 42px) 16px 30px; min-height: 100vh; color: var(--ink);
       background: radial-gradient(ellipse at 12% 4%, rgba(96,193,229,.18), transparent 30rem), radial-gradient(ellipse at 92% 20%, rgba(160,224,239,.28), transparent 26rem), var(--paper);
       font: 16px/1.7 'DM Sans', system-ui, sans-serif;
     }
@@ -61,6 +61,7 @@
     .event-value { min-width:0; color:var(--navy); font-weight:700; overflow-wrap:anywhere; }
     .actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:19px; }
     .btn { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border:1px solid #cbdde8; border-radius:11px; background:var(--white); color:var(--navy); font:700 .82rem 'DM Sans',sans-serif; text-align:center; text-decoration:none; cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,background .18s ease; }
+    .btn-icon { width:18px; height:18px; flex:0 0 18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
     .btn:hover { transform:translateY(-2px); box-shadow:0 7px 16px rgba(27,54,93,.11); background:#f7fcff; }
     .btn:focus-visible { outline:3px solid var(--sky); outline-offset:3px; }
     .btn-primary { border-color:var(--blue); background:var(--blue); color:var(--white); }
@@ -76,10 +77,13 @@
     .signature-role { min-height:44px; color:var(--muted); font-size:.8rem; }
     .signature-name { margin-top:8px; color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
     .signature-detail { margin-top:4px; color:var(--muted); font-size:.75rem; }
+    .credit { padding:16px 8px 0; text-align:center; color:var(--muted); font-size:.78rem; }
+    .credit a { color:var(--blue); font-weight:700; text-decoration:none; }
+    .credit a:hover { text-decoration:underline; text-underline-offset:3px; }
     .toast { position:fixed; z-index:5; bottom:20px; left:50%; max-width:calc(100vw - 32px); padding:10px 16px; border:1px solid rgba(160,224,239,.5); border-radius:999px; transform:translate(-50%,16px); opacity:0; pointer-events:none; background:var(--navy); color:#fff; font-size:.84rem; box-shadow:0 8px 24px rgba(27,54,93,.2); transition:opacity .2s ease,transform .2s ease; }
     .toast.show { transform:translate(-50%,0); opacity:1; }
     @media (max-width:640px) {
-      body { padding:12px 9px 30px; font-size:15px; }
+      body { padding:12px 9px 22px; font-size:15px; }
       .card { border-radius:19px; }
       .content { padding:24px 17px 30px; }
       .letterhead { align-items:flex-start; gap:11px; }
@@ -97,7 +101,7 @@
       .signature-role { min-height:0; }
     }
     @media (max-width:370px) {
-      body { padding:8px 6px 24px; }
+      body { padding:8px 6px 18px; }
       .hero { padding-inline:15px; }
       .content { padding-inline:14px; }
       .eyebrow { font-size:.64rem; letter-spacing:.1em; }
@@ -112,7 +116,7 @@
       .hero { padding:25px; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
       .hero::before,.hero::after { display:none; }
       .content { padding:24px 12px; }
-      .actions,.toast { display:none!important; }
+      .actions,.toast,.credit { display:none!important; }
       .meta-item,.theme-panel,.event-card,.signature { break-inside:avoid; }
       .theme-panel { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
       .event-card { box-shadow:none; }
@@ -156,12 +160,24 @@
             <div class="event-row"><span class="event-key">Tempat</span><span class="event-value">GBI Bukit Moria MKGR</span></div>
             <div class="event-row"><span class="event-key">Alamat</span><span class="event-value" id="alamat-lokasi">Perumahan MKGR Blok Kekeluargaan No. 23, Kelurahan Kibing, Kecamatan Batu Aji, Kota Batam, Kepulauan Riau 29424</span></div>
             <div class="actions">
-              <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=GBI+Bukit+Moria+MKGR+Perumahan+MKGR+Blok+Kekeluargaan+No.+23+Kibing+Batu+Aji+Batam">📍 Buka Google Maps</a>
-              <a class="btn btn-pdf" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" target="_blank" rel="noopener noreferrer">📄 Buka PDF Resmi</a>
-              <a class="btn" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" download>⬇ Unduh PDF</a>
-              <button type="button" class="btn" id="btn-share">↗ Bagikan Undangan</button>
-              <button type="button" class="btn" id="btn-salin-alamat">Salin Alamat</button>
-              <button type="button" class="btn" id="btn-cetak">Cetak / Simpan PDF</button>
+              <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=GBI+Bukit+Moria+MKGR+Perumahan+MKGR+Blok+Kekeluargaan+No.+23+Kibing+Batu+Aji+Batam">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Buka Google Maps
+              </a>
+              <a class="btn btn-pdf" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" target="_blank" rel="noopener noreferrer">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Buka PDF Resmi
+              </a>
+              <a class="btn" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" download>
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Unduh PDF
+              </a>
+              <button type="button" class="btn" id="btn-share">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>Bagikan Undangan
+              </button>
+              <button type="button" class="btn" id="btn-salin-alamat">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Salin Alamat
+              </button>
+              <button type="button" class="btn" id="btn-cetak">
+                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/><path d="M18 12h.01"/></svg>Simpan PDF
+              </button>
             </div>
           </section>
           <div class="closing">
@@ -179,6 +195,7 @@
         </footer>
       </div>
     </article>
+    <footer class="credit">Design by <a href="https://github.com/WarrenKu" target="_blank" rel="noopener noreferrer">@Warrrenku</a></footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
