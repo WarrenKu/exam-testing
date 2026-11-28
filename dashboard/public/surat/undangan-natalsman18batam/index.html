@@ -11,172 +11,114 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #1b365d;
-      --blue: #005a9c;
-      --sky: #60c1e5;
-      --ice: #a0e0ef;
-      --paper: #f7fbfd;
-      --white: #fff;
-      --ink: #203653;
-      --muted: #61758d;
-      --line: #dce9f0;
-      --radius: 22px;
+      --navy: #1b365d; --blue: #005a9c; --sky: #60c1e5; --ice: #a0e0ef;
+      --paper: #f7fbfd; --white: #fff; --ink: #203653; --muted: #61758d; --line: #dce9f0;
       color-scheme: light;
     }
-
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      padding: 38px 18px 60px;
-      min-height: 100vh;
-      color: var(--ink);
-      background:
-        radial-gradient(ellipse at 12% 4%, rgba(96, 193, 229, .2), transparent 30rem),
-        radial-gradient(ellipse at 92% 20%, rgba(160, 224, 239, .32), transparent 26rem),
-        var(--paper);
-      font: 16px/1.75 'DM Sans', system-ui, sans-serif;
+      margin: 0; padding: clamp(14px, 4vw, 42px) 16px 54px; min-height: 100vh; color: var(--ink);
+      background: radial-gradient(ellipse at 12% 4%, rgba(96,193,229,.18), transparent 30rem), radial-gradient(ellipse at 92% 20%, rgba(160,224,239,.28), transparent 26rem), var(--paper);
+      font: 16px/1.7 'DM Sans', system-ui, sans-serif;
     }
-
     a { color: inherit; }
-    .container { width: min(100%, 820px); margin: 0 auto; }
-    .card {
-      overflow: hidden;
-      position: relative;
-      background: var(--white);
-      border: 1px solid rgba(27, 54, 93, .08);
-      border-radius: 28px;
-      box-shadow: 0 28px 80px rgba(27, 54, 93, .13);
+    .container { width: min(100%, 760px); margin: 0 auto; }
+    .card { overflow: hidden; background: var(--white); border: 1px solid rgba(27,54,93,.08); border-radius: 26px; box-shadow: 0 24px 70px rgba(27,54,93,.12); }
+    .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(34px, 7vw, 54px) 24px clamp(32px, 6vw, 46px); text-align: center; color: var(--white); background: linear-gradient(135deg,var(--navy),var(--blue)); }
+    .hero::before,.hero::after { content:'✦'; position:absolute; z-index:-1; color:rgba(160,224,239,.2); font-size:clamp(120px,24vw,190px); line-height:1; }
+    .hero::before { top:-65px; left:-35px; transform:rotate(-15deg); }
+    .hero::after { content:'✧'; right:-20px; bottom:-90px; font-size:clamp(170px,32vw,250px); }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(160,224,239,.48); border-radius:999px; padding:7px 14px; color:var(--ice); background:rgba(255,255,255,.07); font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+    .eyebrow::before,.eyebrow::after { content:'✦'; font-size:.7rem; }
+    .hero h1 { max-width:650px; margin:21px auto 9px; font:600 clamp(2.15rem,7vw,4rem)/1.08 'Playfair Display',Georgia,serif; letter-spacing:-.04em; }
+    .hero-subtitle { margin:0; color:#d6f1f8; font-size:clamp(.92rem,2.4vw,1.08rem); }
+    .hero-rule { width:66px; height:3px; margin:24px auto 0; border-radius:4px; background:var(--sky); }
+    .content { padding: clamp(24px,5.5vw,42px) clamp(18px,6.5vw,58px) clamp(30px,6vw,48px); }
+    .letterhead { display:flex; align-items:center; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--line); }
+    .seal { display:grid; flex:0 0 52px; width:52px; height:52px; place-items:center; border:1px solid #c8eaf3; border-radius:50%; color:var(--blue); background:#effaff; font-size:1.3rem; }
+    .letterhead h2 { margin:0 0 3px; color:var(--navy); font-size:.91rem; line-height:1.4; letter-spacing:.04em; }
+    .letterhead p { margin:0; color:var(--muted); font-size:.84rem; }
+    .letterhead .contact { margin-top:5px; font-size:.77rem; }
+    .meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:23px 0 30px; }
+    .meta-item { min-width:0; padding:12px 14px; border-radius:13px; background:#f2f9fc; }
+    .meta-label { display:block; margin-bottom:3px; color:var(--muted); font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+    .meta-value { color:var(--navy); font-size:.82rem; font-weight:700; overflow-wrap:anywhere; }
+    .recipient { margin-bottom:20px; }
+    .recipient p { margin:0; color:var(--muted); }
+    .recipient strong { display:block; margin-top:2px; color:var(--navy); font-size:1.05rem; letter-spacing:.02em; }
+    .greeting { margin:0 0 13px; color:var(--blue); font:italic 1.08rem 'Playfair Display',Georgia,serif; }
+    .body-copy>p,.closing p { color:#405671; }
+    .theme-panel { position:relative; overflow:hidden; margin:26px 0; padding:26px 18px; text-align:center; border:1px solid #c5eaf4; border-radius:17px; background:linear-gradient(135deg,#effaff,#dff5fb); }
+    .theme-panel::before { content:'✧'; position:absolute; top:-28px; right:12px; color:rgba(0,90,156,.1); font-size:105px; }
+    .theme-caption { position:relative; color:var(--blue); font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+    .theme-title { position:relative; margin-top:7px; color:var(--navy); font:italic 600 clamp(1.55rem,5vw,2.35rem)/1.2 'Playfair Display',Georgia,serif; }
+    .event-card { margin-top:28px; padding:clamp(17px,4vw,24px); border:1px solid var(--line); border-radius:17px; background:#fff; box-shadow:0 9px 26px rgba(27,54,93,.05); }
+    .event-card h2 { margin:0 0 14px; color:var(--navy); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+    .event-row { display:grid; grid-template-columns:135px minmax(0,1fr); gap:12px; padding:11px 0; border-bottom:1px solid #edf3f6; font-size:.9rem; }
+    .event-row:last-of-type { border-bottom:0; }
+    .event-key { color:var(--muted); font-weight:500; }
+    .event-value { min-width:0; color:var(--navy); font-weight:700; overflow-wrap:anywhere; }
+    .actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:19px; }
+    .btn { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border:1px solid #cbdde8; border-radius:11px; background:var(--white); color:var(--navy); font:700 .82rem 'DM Sans',sans-serif; text-align:center; text-decoration:none; cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,background .18s ease; }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 7px 16px rgba(27,54,93,.11); background:#f7fcff; }
+    .btn:focus-visible { outline:3px solid var(--sky); outline-offset:3px; }
+    .btn-primary { border-color:var(--blue); background:var(--blue); color:var(--white); }
+    .btn-primary:hover { background:var(--navy); }
+    .btn-pdf { border-color:var(--sky); background:#eaf9fd; color:var(--blue); }
+    .closing { margin-top:27px; text-align:center; }
+    .blessing { margin-top:12px!important; color:var(--blue)!important; font-weight:700; letter-spacing:.12em; }
+    .signatures { margin-top:31px; padding-top:24px; border-top:1px solid var(--line); text-align:center; }
+    .signatures>p:first-child { margin-bottom:3px; color:var(--navy); font-weight:600; }
+    .signatures-intro { margin:0 0 20px; color:var(--muted); font-size:.85rem; }
+    .signature-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .signature { padding:16px; border:1px solid var(--line); border-radius:14px; background:#f8fbfd; }
+    .signature-role { min-height:44px; color:var(--muted); font-size:.8rem; }
+    .signature-name { margin-top:8px; color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+    .signature-detail { margin-top:4px; color:var(--muted); font-size:.75rem; }
+    .toast { position:fixed; z-index:5; bottom:20px; left:50%; max-width:calc(100vw - 32px); padding:10px 16px; border:1px solid rgba(160,224,239,.5); border-radius:999px; transform:translate(-50%,16px); opacity:0; pointer-events:none; background:var(--navy); color:#fff; font-size:.84rem; box-shadow:0 8px 24px rgba(27,54,93,.2); transition:opacity .2s ease,transform .2s ease; }
+    .toast.show { transform:translate(-50%,0); opacity:1; }
+    @media (max-width:640px) {
+      body { padding:12px 9px 30px; font-size:15px; }
+      .card { border-radius:19px; }
+      .content { padding:24px 17px 30px; }
+      .letterhead { align-items:flex-start; gap:11px; }
+      .seal { flex-basis:42px; width:42px; height:42px; font-size:1.05rem; }
+      .letterhead h2 { font-size:.82rem; }
+      .letterhead p { font-size:.79rem; }
+      .letterhead .contact { font-size:.72rem; }
+      .meta { grid-template-columns:1fr; gap:7px; margin:19px 0 25px; }
+      .meta-item { display:grid; grid-template-columns:76px minmax(0,1fr); align-items:baseline; gap:8px; padding:10px 12px; }
+      .meta-label { margin:0; }
+      .event-row { grid-template-columns:1fr; gap:1px; }
+      .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .btn { width:100%; min-width:0; min-height:44px; padding:9px 8px; font-size:.78rem; }
+      .signature-grid { grid-template-columns:1fr; }
+      .signature-role { min-height:0; }
     }
-    .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      padding: 54px 38px 46px;
-      text-align: center;
-      color: var(--white);
-      background: linear-gradient(135deg, var(--navy), var(--blue));
-    }
-    .hero::before, .hero::after {
-      content: '✦'; position: absolute; z-index: -1; color: rgba(160, 224, 239, .24);
-      font-size: 190px; line-height: 1;
-    }
-    .hero::before { top: -68px; left: -38px; transform: rotate(-15deg); }
-    .hero::after { content: '✧'; right: -24px; bottom: -96px; font-size: 260px; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 9px;
-      border: 1px solid rgba(160, 224, 239, .48); border-radius: 999px;
-      padding: 7px 15px; color: var(--ice); background: rgba(255,255,255,.07);
-      font-size: .73rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
-    }
-    .eyebrow::before, .eyebrow::after { content: '✦'; font-size: .72rem; }
-    .hero h1 {
-      max-width: 650px; margin: 23px auto 10px;
-      font: 600 clamp(2.35rem, 7vw, 4.5rem)/1.07 'Playfair Display', Georgia, serif;
-      letter-spacing: -.045em;
-    }
-    .hero-subtitle { margin: 0; color: #d6f1f8; font-size: clamp(.98rem, 2.4vw, 1.12rem); }
-    .hero-rule { width: 76px; height: 3px; margin: 27px auto 0; border-radius: 4px; background: var(--sky); }
-    .content { padding: 40px clamp(22px, 6vw, 62px) 50px; }
-    .letterhead { display: flex; align-items: center; gap: 18px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
-    .seal {
-      display: grid; flex: 0 0 58px; width: 58px; height: 58px; place-items: center;
-      border: 1px solid #c8eaf3; border-radius: 50%; color: var(--blue);
-      background: #effaff; font-size: 1.45rem;
-    }
-    .letterhead h2 { margin: 0 0 3px; color: var(--navy); font-size: .95rem; line-height: 1.4; letter-spacing: .045em; }
-    .letterhead p { margin: 0; color: var(--muted); font-size: .86rem; }
-    .letterhead .contact { margin-top: 5px; font-size: .78rem; }
-    .meta {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
-      margin: 25px 0 34px;
-    }
-    .meta-item { padding: 13px 15px; border-radius: 14px; background: #f2f9fc; }
-    .meta-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-    .meta-value { color: var(--navy); font-size: .87rem; font-weight: 700; overflow-wrap: anywhere; }
-    .recipient { margin-bottom: 22px; }
-    .recipient p { margin: 0; color: var(--muted); }
-    .recipient strong { display: block; margin-top: 2px; color: var(--navy); font-size: 1.08rem; letter-spacing: .025em; }
-    .greeting { margin: 0 0 14px; color: var(--blue); font-family: 'Playfair Display', Georgia, serif; font-size: 1.13rem; font-style: italic; }
-    .body-copy > p, .closing p { color: #405671; }
-    .theme-panel {
-      position: relative; overflow: hidden; margin: 28px 0; padding: 30px 22px;
-      text-align: center; border: 1px solid #c5eaf4; border-radius: 18px;
-      background: linear-gradient(135deg, #effaff, #dff5fb);
-    }
-    .theme-panel::before { content: '✧'; position: absolute; top: -28px; right: 12px; color: rgba(0,90,156,.1); font-size: 110px; }
-    .theme-caption { position: relative; color: var(--blue); font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
-    .theme-title { position: relative; margin-top: 8px; color: var(--navy); font: italic 600 clamp(1.7rem, 5vw, 2.5rem)/1.2 'Playfair Display', Georgia, serif; }
-    .event-card { margin-top: 30px; padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(27,54,93,.055); }
-    .event-card h2 { margin: 0 0 17px; color: var(--navy); font-size: .82rem; letter-spacing: .13em; text-transform: uppercase; }
-    .event-row { display: grid; grid-template-columns: 145px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid #edf3f6; font-size: .93rem; }
-    .event-row:last-of-type { border-bottom: 0; }
-    .event-key { color: var(--muted); font-weight: 500; }
-    .event-value { color: var(--navy); font-weight: 700; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .btn {
-      display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px;
-      padding: 11px 17px; border: 1px solid #cbdde8; border-radius: 12px;
-      background: var(--white); color: var(--navy); font: 700 .86rem 'DM Sans', sans-serif;
-      text-decoration: none; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
-    }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(27,54,93,.12); background: #f7fcff; }
-    .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
-    .btn-primary { border-color: var(--blue); background: var(--blue); color: var(--white); }
-    .btn-primary:hover { background: var(--navy); }
-    .btn-pdf { border-color: var(--sky); background: #eaf9fd; color: var(--blue); }
-    .closing { margin-top: 30px; text-align: center; }
-    .blessing { margin-top: 14px !important; color: var(--blue) !important; font-weight: 700; letter-spacing: .14em; }
-    .signatures { margin-top: 34px; padding-top: 27px; border-top: 1px solid var(--line); text-align: center; }
-    .signatures > p:first-child { margin-bottom: 3px; color: var(--navy); font-weight: 600; }
-    .signatures-intro { margin: 0 0 22px; color: var(--muted); font-size: .88rem; }
-    .signature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .signature { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: #f8fbfd; }
-    .signature-role { min-height: 48px; color: var(--muted); font-size: .82rem; }
-    .signature-name { margin-top: 10px; color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-    .signature-detail { margin-top: 4px; color: var(--muted); font-size: .77rem; }
-    .toast {
-      position: fixed; z-index: 5; bottom: 22px; left: 50%; max-width: calc(100vw - 32px);
-      padding: 11px 17px; border: 1px solid rgba(160,224,239,.5); border-radius: 999px;
-      transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
-      background: var(--navy); color: white; font-size: .86rem; box-shadow: 0 8px 24px rgba(27,54,93,.2);
-      transition: opacity .2s ease, transform .2s ease;
-    }
-    .toast.show { transform: translate(-50%, 0); opacity: 1; }
-    @media (max-width: 600px) {
-      body { padding: 14px 10px 34px; }
-      .card { border-radius: 21px; }
-      .hero { padding: 42px 20px 37px; }
-      .content { padding: 28px 19px 34px; }
-      .letterhead { align-items: flex-start; gap: 12px; }
-      .seal { flex-basis: 46px; width: 46px; height: 46px; font-size: 1.15rem; }
-      .meta { grid-template-columns: 1fr; gap: 8px; margin: 21px 0 28px; }
-      .meta-item { display: grid; grid-template-columns: 82px 1fr; align-items: baseline; gap: 8px; }
-      .meta-label { margin: 0; }
-      .event-card { padding: 19px 16px; }
-      .event-row { grid-template-columns: 1fr; gap: 1px; }
-      .actions { display: grid; grid-template-columns: 1fr; }
-      .btn { width: 100%; }
-      .signature-grid { grid-template-columns: 1fr; }
-      .signature-role { min-height: 0; }
+    @media (max-width:370px) {
+      body { padding:8px 6px 24px; }
+      .hero { padding-inline:15px; }
+      .content { padding-inline:14px; }
+      .eyebrow { font-size:.64rem; letter-spacing:.1em; }
+      .actions { grid-template-columns:1fr; }
+      .btn { font-size:.82rem; }
     }
     @media print {
-      @page { margin: 15mm; }
-      body { padding: 0; background: #fff; color: #172a40; font-size: 10.5pt; }
-      .container { width: 100%; }
-      .card { border: 0; border-radius: 0; box-shadow: none; }
-      .hero { padding: 25px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .hero::before, .hero::after { display: none; }
-      .content { padding: 24px 12px; }
-      .actions, .toast { display: none !important; }
-      .meta-item, .theme-panel, .event-card, .signature { break-inside: avoid; }
-      .theme-panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-      .event-card { box-shadow: none; }
-      .body-copy > p, .closing p { color: #25364a; }
+      @page { margin:15mm; }
+      body { padding:0; background:#fff; color:#172a40; font-size:10.5pt; }
+      .container { width:100%; }
+      .card { border:0; border-radius:0; box-shadow:none; }
+      .hero { padding:25px; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .hero::before,.hero::after { display:none; }
+      .content { padding:24px 12px; }
+      .actions,.toast { display:none!important; }
+      .meta-item,.theme-panel,.event-card,.signature { break-inside:avoid; }
+      .theme-panel { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .event-card { box-shadow:none; }
+      .body-copy>p,.closing p { color:#25364a; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
   </style>
 </head>
 <body>
@@ -188,7 +130,6 @@
         <p class="hero-subtitle">SMAN 18 Batam &amp; SMKN 15 Batam</p>
         <div class="hero-rule" aria-hidden="true"></div>
       </header>
-
       <div class="content">
         <header class="letterhead">
           <div class="seal" aria-hidden="true">✦</div>
@@ -198,27 +139,16 @@
             <p class="contact">Sekretariat: Perumahan Taman Cipta Asri, Kel. Tembesi, Kec. Sagulung, Batam<br />Telp: 0813-6470-4136 · 0822-5616-7325</p>
           </div>
         </header>
-
         <section class="meta" aria-label="Informasi surat">
           <div class="meta-item"><span class="meta-label">Nomor</span><span class="meta-value">01/C/ROHKRIS-SMAN18/SMKN15/26</span></div>
           <div class="meta-item"><span class="meta-label">Perihal</span><span class="meta-value">Undangan Ibadah Perayaan Natal</span></div>
           <div class="meta-item"><span class="meta-label">Lampiran</span><span class="meta-value">—</span></div>
         </section>
-
-        <section class="recipient">
-          <p>Kepada Yth,</p>
-          <strong>ALUMNI SMA N 18 BATAM</strong>
-        </section>
-
+        <section class="recipient"><p>Kepada Yth,</p><strong>ALUMNI SMA N 18 BATAM</strong></section>
         <section class="body-copy">
           <p class="greeting">Salam Sejahtera Dalam Kasih Kristus Yesus Tuhan Kita!</p>
           <p>Puji syukur mari kita panjatkan kepada Tuhan Yang Maha Esa, karena atas berkat dan karunia-Nya lah kita sehat sampai dengan penghujung tahun 2026 ini. Maka dari itu, melalui surat ini kami dengan rendah hati mengundang para <strong>ALUMNI SMA N 18 BATAM</strong> untuk menghadiri Ibadah Perayaan Natal SMA N 18 dan SMK N 15 Batam.</p>
-
-          <div class="theme-panel">
-            <div class="theme-caption">Tema Perayaan Natal</div>
-            <div class="theme-title">“Broken Vessels For Your Glory”</div>
-          </div>
-
+          <div class="theme-panel"><div class="theme-caption">Tema Perayaan Natal</div><div class="theme-title">“Broken Vessels For Your Glory”</div></div>
           <section class="event-card" aria-labelledby="event-heading">
             <h2 id="event-heading">Waktu &amp; Tempat Pelaksanaan</h2>
             <div class="event-row"><span class="event-key">Hari / Tanggal</span><span class="event-value">Jumat, 18 Desember 2026</span></div>
@@ -234,33 +164,22 @@
               <button type="button" class="btn" id="btn-cetak">Cetak / Simpan PDF</button>
             </div>
           </section>
-
           <div class="closing">
             <p>Demikian surat undangan ini kami sampaikan. Atas perhatian dan kehadiran para <strong>ALUMNI SMA N 18 BATAM</strong> kami ucapkan terima kasih.</p>
             <p class="blessing">TUHAN YESUS MEMBERKATI!</p>
           </div>
         </section>
-
         <footer class="signatures">
           <p>Hormat kami,</p>
           <p class="signatures-intro">Panitia Natal Bersama SMA N 18 BATAM dan SMK N 15 Batam<br />Guru Agama Kristen SMA N 18 BATAM dan SMK N 15 Batam</p>
           <div class="signature-grid">
-            <div class="signature">
-              <div class="signature-role">Guru Agama Kristen / Pembina</div>
-              <div class="signature-name">Patarida Malau, S.Pd</div>
-              <div class="signature-detail">NIP: 19790623202321100</div>
-            </div>
-            <div class="signature">
-              <div class="signature-role">Ketua Panitia Natal</div>
-              <div class="signature-name">Gloria Nifilinias Harefa</div>
-              <div class="signature-detail">Panitia Natal SMAN 18 &amp; SMKN 15 Batam</div>
-            </div>
+            <div class="signature"><div class="signature-role">Guru Agama Kristen / Pembina</div><div class="signature-name">Patarida Malau, S.Pd</div><div class="signature-detail">NIP: 19790623202321100</div></div>
+            <div class="signature"><div class="signature-role">Ketua Panitia Natal</div><div class="signature-name">Gloria Nifilinias Harefa</div><div class="signature-detail">Panitia Natal SMAN 18 &amp; SMKN 15 Batam</div></div>
           </div>
         </footer>
       </div>
     </article>
   </main>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
     const toast = document.getElementById('toast');
@@ -271,16 +190,10 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
-
     document.getElementById('btn-salin-alamat').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(alamatText);
-        showToast('Alamat lokasi berhasil disalin');
-      } catch {
-        showToast('Clipboard tidak tersedia. Silakan salin alamat secara manual.');
-      }
+      try { await navigator.clipboard.writeText(alamatText); showToast('Alamat lokasi berhasil disalin'); }
+      catch { showToast('Clipboard tidak tersedia. Silakan salin alamat secara manual.'); }
     });
-
     document.getElementById('btn-share').addEventListener('click', async () => {
       const shareData = {
         title: 'Undangan Perayaan Natal 2026 — SMAN 18 & SMKN 15 Batam',
@@ -288,17 +201,10 @@
         url: window.location.href,
       };
       try {
-        if (navigator.share) {
-          await navigator.share(shareData);
-        } else {
-          await navigator.clipboard.writeText(shareData.url);
-          showToast('Tautan undangan berhasil disalin untuk dibagikan');
-        }
-      } catch (error) {
-        if (error.name !== 'AbortError') showToast('Undangan belum bisa dibagikan dari browser ini');
-      }
+        if (navigator.share) await navigator.share(shareData);
+        else { await navigator.clipboard.writeText(shareData.url); showToast('Tautan undangan berhasil disalin untuk dibagikan'); }
+      } catch (error) { if (error.name !== 'AbortError') showToast('Undangan belum bisa dibagikan dari browser ini'); }
     });
-
     document.getElementById('btn-cetak').addEventListener('click', () => window.print());
   </script>
 </body>
