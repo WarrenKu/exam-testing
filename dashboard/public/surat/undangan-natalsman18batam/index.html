@@ -11,124 +11,100 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #1b365d; --blue: #005a9c; --sky: #60c1e5; --ice: #a0e0ef;
-      --paper: #f7fbfd; --white: #fff; --ink: #203653; --muted: #61758d; --line: #dce9f0;
-      color-scheme: light;
+      --navy:#1b365d; --blue:#005a9c; --sky:#60c1e5; --ice:#a0e0ef;
+      --paper:#f7fbfd; --white:#fff; --ink:#203653; --muted:#61758d; --line:#dce9f0;
+      color-scheme:light;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; padding: clamp(14px, 4vw, 42px) 16px 30px; min-height: 100vh; color: var(--ink);
-      background: radial-gradient(ellipse at 12% 4%, rgba(96,193,229,.18), transparent 30rem), radial-gradient(ellipse at 92% 20%, rgba(160,224,239,.28), transparent 26rem), var(--paper);
-      font: 16px/1.7 'DM Sans', system-ui, sans-serif;
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;padding:clamp(14px,4vw,42px) 16px 30px;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 12% 4%,rgba(96,193,229,.18),transparent 30rem),radial-gradient(ellipse at 92% 20%,rgba(160,224,239,.28),transparent 26rem),var(--paper);font:16px/1.7 'DM Sans',system-ui,sans-serif}
+    a{color:inherit}
+    .container{width:min(100%,760px);margin:0 auto}
+    .card{overflow:hidden;background:var(--white);border:1px solid rgba(27,54,93,.08);border-radius:26px;box-shadow:0 24px 70px rgba(27,54,93,.12)}
+    .hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(30px,6vw,48px) 24px clamp(32px,6vw,46px);text-align:center;color:var(--white);background:linear-gradient(135deg,var(--navy),var(--blue))}
+    .hero::before,.hero::after{content:'✦';position:absolute;z-index:-1;color:rgba(160,224,239,.2);font-size:clamp(120px,24vw,190px);line-height:1}
+    .hero::before{top:-65px;left:-35px;transform:rotate(-15deg)}
+    .hero::after{content:'✧';right:-20px;bottom:-90px;font-size:clamp(170px,32vw,250px)}
+    .hero-logo-frame{display:grid;width:84px;height:84px;place-items:center;margin:0 auto 17px;padding:8px;border:1px solid rgba(160,224,239,.55);border-radius:24px;background:rgba(255,255,255,.96);box-shadow:0 10px 28px rgba(4,27,54,.22)}
+    .hero-logo{display:block;width:100%;height:100%;object-fit:contain}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(160,224,239,.48);border-radius:999px;padding:7px 14px;color:var(--ice);background:rgba(255,255,255,.07);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+    .eyebrow::before,.eyebrow::after{content:'✦';font-size:.7rem}
+    .hero h1{max-width:650px;margin:18px auto 9px;font:600 clamp(2.15rem,7vw,4rem)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.04em}
+    .hero-subtitle{margin:0;color:#d6f1f8;font-size:clamp(.92rem,2.4vw,1.08rem)}
+    .hero-rule{width:66px;height:3px;margin:24px auto 0;border-radius:4px;background:var(--sky)}
+    .content{padding:clamp(24px,5.5vw,42px) clamp(18px,6.5vw,58px) clamp(30px,6vw,48px)}
+    .letterhead{display:flex;align-items:center;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+    .seal{display:grid;flex:0 0 62px;width:62px;height:62px;place-items:center;padding:5px;border:1px solid #c8eaf3;border-radius:50%;background:#effaff;box-shadow:0 4px 12px rgba(0,90,156,.08)}
+    .seal img{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%}
+    .letterhead h2{margin:0 0 3px;color:var(--navy);font-size:.91rem;line-height:1.4;letter-spacing:.04em}
+    .letterhead p{margin:0;color:var(--muted);font-size:.84rem}
+    .letterhead .contact{margin-top:5px;font-size:.77rem}
+    .meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:23px 0 30px}
+    .meta-item{min-width:0;padding:12px 14px;border-radius:13px;background:#f2f9fc}
+    .meta-label{display:block;margin-bottom:3px;color:var(--muted);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    .meta-value{color:var(--navy);font-size:.82rem;font-weight:700;overflow-wrap:anywhere}
+    .recipient{margin-bottom:20px}
+    .recipient p{margin:0;color:var(--muted)}
+    .recipient strong{display:block;margin-top:2px;color:var(--navy);font-size:1.05rem;letter-spacing:.02em}
+    .greeting{margin:0 0 13px;color:var(--blue);font:italic 1.08rem 'Playfair Display',Georgia,serif}
+    .body-copy>p,.closing p{color:#405671}
+    .theme-panel{position:relative;overflow:hidden;margin:26px 0;padding:26px 18px;text-align:center;border:1px solid #c5eaf4;border-radius:17px;background:linear-gradient(135deg,#effaff,#dff5fb)}
+    .theme-panel::before{content:'✧';position:absolute;top:-28px;right:12px;color:rgba(0,90,156,.1);font-size:105px}
+    .theme-caption{position:relative;color:var(--blue);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .theme-title{position:relative;margin-top:7px;color:var(--navy);font:italic 600 clamp(1.55rem,5vw,2.35rem)/1.2 'Playfair Display',Georgia,serif}
+    .event-card{margin-top:28px;padding:clamp(17px,4vw,24px);border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 9px 26px rgba(27,54,93,.05)}
+    .event-card h2{margin:0 0 14px;color:var(--navy);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase}
+    .event-row{display:grid;grid-template-columns:135px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #edf3f6;font-size:.9rem}
+    .event-row:last-of-type{border-bottom:0}
+    .event-key{color:var(--muted);font-weight:500}
+    .event-value{min-width:0;color:var(--navy);font-weight:700;overflow-wrap:anywhere}
+    .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:19px}
+    .btn{display:inline-flex;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border:1px solid #cbdde8;border-radius:11px;background:var(--white);color:var(--navy);font:700 .82rem 'DM Sans',sans-serif;text-align:center;text-decoration:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+    .btn-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(27,54,93,.11);background:#f7fcff}
+    .btn:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+    .btn-primary{border-color:var(--blue);background:var(--blue);color:var(--white)}
+    .btn-primary:hover{background:var(--navy)}
+    .btn-pdf{border-color:var(--sky);background:#eaf9fd;color:var(--blue)}
+    .closing{margin-top:27px;text-align:center}
+    .blessing{margin-top:12px!important;color:var(--blue)!important;font-weight:700;letter-spacing:.12em}
+    .signatures{margin-top:31px;padding-top:24px;border-top:1px solid var(--line);text-align:center}
+    .signatures>p:first-child{margin-bottom:3px;color:var(--navy);font-weight:600}
+    .signatures-intro{margin:0 0 20px;color:var(--muted);font-size:.85rem}
+    .signature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .signature{padding:16px;border:1px solid var(--line);border-radius:14px;background:#f8fbfd}
+    .signature-role{min-height:44px;color:var(--muted);font-size:.8rem}
+    .signature-name{margin-top:8px;color:var(--navy);font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    .signature-detail{margin-top:4px;color:var(--muted);font-size:.75rem}
+    .credit{padding:16px 8px 0;text-align:center;color:var(--muted);font-size:.78rem}
+    .credit a{color:var(--blue);font-weight:700;text-decoration:none}
+    .credit a:hover{text-decoration:underline;text-underline-offset:3px}
+    .toast{position:fixed;z-index:5;bottom:20px;left:50%;max-width:calc(100vw - 32px);padding:10px 16px;border:1px solid rgba(160,224,239,.5);border-radius:999px;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--navy);color:#fff;font-size:.84rem;box-shadow:0 8px 24px rgba(27,54,93,.2);transition:opacity .2s ease,transform .2s ease}
+    .toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:640px){
+      body{padding:12px 9px 18px;font-size:15px}.card{border-radius:19px}.content{padding:24px 17px 30px}
+      .hero-logo-frame{width:72px;height:72px;margin-bottom:14px;border-radius:21px}
+      .letterhead{align-items:flex-start;gap:11px}.seal{flex-basis:48px;width:48px;height:48px;padding:4px}
+      .letterhead h2{font-size:.82rem}.letterhead p{font-size:.79rem}.letterhead .contact{font-size:.72rem}
+      .meta{grid-template-columns:1fr;gap:7px;margin:19px 0 25px}.meta-item{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:baseline;gap:8px;padding:10px 12px}.meta-label{margin:0}
+      .event-row{grid-template-columns:1fr;gap:1px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .btn{width:100%;min-width:0;min-height:44px;padding:9px 8px;font-size:.78rem}.signature-grid{grid-template-columns:1fr}.signature-role{min-height:0}
     }
-    a { color: inherit; }
-    .container { width: min(100%, 760px); margin: 0 auto; }
-    .card { overflow: hidden; background: var(--white); border: 1px solid rgba(27,54,93,.08); border-radius: 26px; box-shadow: 0 24px 70px rgba(27,54,93,.12); }
-    .hero { position: relative; isolation: isolate; overflow: hidden; padding: clamp(34px, 7vw, 54px) 24px clamp(32px, 6vw, 46px); text-align: center; color: var(--white); background: linear-gradient(135deg,var(--navy),var(--blue)); }
-    .hero::before,.hero::after { content:'✦'; position:absolute; z-index:-1; color:rgba(160,224,239,.2); font-size:clamp(120px,24vw,190px); line-height:1; }
-    .hero::before { top:-65px; left:-35px; transform:rotate(-15deg); }
-    .hero::after { content:'✧'; right:-20px; bottom:-90px; font-size:clamp(170px,32vw,250px); }
-    .eyebrow { display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(160,224,239,.48); border-radius:999px; padding:7px 14px; color:var(--ice); background:rgba(255,255,255,.07); font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
-    .eyebrow::before,.eyebrow::after { content:'✦'; font-size:.7rem; }
-    .hero h1 { max-width:650px; margin:21px auto 9px; font:600 clamp(2.15rem,7vw,4rem)/1.08 'Playfair Display',Georgia,serif; letter-spacing:-.04em; }
-    .hero-subtitle { margin:0; color:#d6f1f8; font-size:clamp(.92rem,2.4vw,1.08rem); }
-    .hero-rule { width:66px; height:3px; margin:24px auto 0; border-radius:4px; background:var(--sky); }
-    .content { padding: clamp(24px,5.5vw,42px) clamp(18px,6.5vw,58px) clamp(30px,6vw,48px); }
-    .letterhead { display:flex; align-items:center; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--line); }
-    .seal { display:grid; flex:0 0 52px; width:52px; height:52px; place-items:center; border:1px solid #c8eaf3; border-radius:50%; color:var(--blue); background:#effaff; font-size:1.3rem; }
-    .letterhead h2 { margin:0 0 3px; color:var(--navy); font-size:.91rem; line-height:1.4; letter-spacing:.04em; }
-    .letterhead p { margin:0; color:var(--muted); font-size:.84rem; }
-    .letterhead .contact { margin-top:5px; font-size:.77rem; }
-    .meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin:23px 0 30px; }
-    .meta-item { min-width:0; padding:12px 14px; border-radius:13px; background:#f2f9fc; }
-    .meta-label { display:block; margin-bottom:3px; color:var(--muted); font-size:.68rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
-    .meta-value { color:var(--navy); font-size:.82rem; font-weight:700; overflow-wrap:anywhere; }
-    .recipient { margin-bottom:20px; }
-    .recipient p { margin:0; color:var(--muted); }
-    .recipient strong { display:block; margin-top:2px; color:var(--navy); font-size:1.05rem; letter-spacing:.02em; }
-    .greeting { margin:0 0 13px; color:var(--blue); font:italic 1.08rem 'Playfair Display',Georgia,serif; }
-    .body-copy>p,.closing p { color:#405671; }
-    .theme-panel { position:relative; overflow:hidden; margin:26px 0; padding:26px 18px; text-align:center; border:1px solid #c5eaf4; border-radius:17px; background:linear-gradient(135deg,#effaff,#dff5fb); }
-    .theme-panel::before { content:'✧'; position:absolute; top:-28px; right:12px; color:rgba(0,90,156,.1); font-size:105px; }
-    .theme-caption { position:relative; color:var(--blue); font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
-    .theme-title { position:relative; margin-top:7px; color:var(--navy); font:italic 600 clamp(1.55rem,5vw,2.35rem)/1.2 'Playfair Display',Georgia,serif; }
-    .event-card { margin-top:28px; padding:clamp(17px,4vw,24px); border:1px solid var(--line); border-radius:17px; background:#fff; box-shadow:0 9px 26px rgba(27,54,93,.05); }
-    .event-card h2 { margin:0 0 14px; color:var(--navy); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
-    .event-row { display:grid; grid-template-columns:135px minmax(0,1fr); gap:12px; padding:11px 0; border-bottom:1px solid #edf3f6; font-size:.9rem; }
-    .event-row:last-of-type { border-bottom:0; }
-    .event-key { color:var(--muted); font-weight:500; }
-    .event-value { min-width:0; color:var(--navy); font-weight:700; overflow-wrap:anywhere; }
-    .actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:19px; }
-    .btn { display:inline-flex; min-height:44px; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border:1px solid #cbdde8; border-radius:11px; background:var(--white); color:var(--navy); font:700 .82rem 'DM Sans',sans-serif; text-align:center; text-decoration:none; cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,background .18s ease; }
-    .btn-icon { width:18px; height:18px; flex:0 0 18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-    .btn:hover { transform:translateY(-2px); box-shadow:0 7px 16px rgba(27,54,93,.11); background:#f7fcff; }
-    .btn:focus-visible { outline:3px solid var(--sky); outline-offset:3px; }
-    .btn-primary { border-color:var(--blue); background:var(--blue); color:var(--white); }
-    .btn-primary:hover { background:var(--navy); }
-    .btn-pdf { border-color:var(--sky); background:#eaf9fd; color:var(--blue); }
-    .closing { margin-top:27px; text-align:center; }
-    .blessing { margin-top:12px!important; color:var(--blue)!important; font-weight:700; letter-spacing:.12em; }
-    .signatures { margin-top:31px; padding-top:24px; border-top:1px solid var(--line); text-align:center; }
-    .signatures>p:first-child { margin-bottom:3px; color:var(--navy); font-weight:600; }
-    .signatures-intro { margin:0 0 20px; color:var(--muted); font-size:.85rem; }
-    .signature-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-    .signature { padding:16px; border:1px solid var(--line); border-radius:14px; background:#f8fbfd; }
-    .signature-role { min-height:44px; color:var(--muted); font-size:.8rem; }
-    .signature-name { margin-top:8px; color:var(--navy); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
-    .signature-detail { margin-top:4px; color:var(--muted); font-size:.75rem; }
-    .credit { padding:16px 8px 0; text-align:center; color:var(--muted); font-size:.78rem; }
-    .credit a { color:var(--blue); font-weight:700; text-decoration:none; }
-    .credit a:hover { text-decoration:underline; text-underline-offset:3px; }
-    .toast { position:fixed; z-index:5; bottom:20px; left:50%; max-width:calc(100vw - 32px); padding:10px 16px; border:1px solid rgba(160,224,239,.5); border-radius:999px; transform:translate(-50%,16px); opacity:0; pointer-events:none; background:var(--navy); color:#fff; font-size:.84rem; box-shadow:0 8px 24px rgba(27,54,93,.2); transition:opacity .2s ease,transform .2s ease; }
-    .toast.show { transform:translate(-50%,0); opacity:1; }
-    @media (max-width:640px) {
-      body { padding:12px 9px 22px; font-size:15px; }
-      .card { border-radius:19px; }
-      .content { padding:24px 17px 30px; }
-      .letterhead { align-items:flex-start; gap:11px; }
-      .seal { flex-basis:42px; width:42px; height:42px; font-size:1.05rem; }
-      .letterhead h2 { font-size:.82rem; }
-      .letterhead p { font-size:.79rem; }
-      .letterhead .contact { font-size:.72rem; }
-      .meta { grid-template-columns:1fr; gap:7px; margin:19px 0 25px; }
-      .meta-item { display:grid; grid-template-columns:76px minmax(0,1fr); align-items:baseline; gap:8px; padding:10px 12px; }
-      .meta-label { margin:0; }
-      .event-row { grid-template-columns:1fr; gap:1px; }
-      .actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-      .btn { width:100%; min-width:0; min-height:44px; padding:9px 8px; font-size:.78rem; }
-      .signature-grid { grid-template-columns:1fr; }
-      .signature-role { min-height:0; }
+    @media(max-width:370px){body{padding:8px 6px 16px}.hero{padding-inline:15px}.content{padding-inline:14px}.eyebrow{font-size:.64rem;letter-spacing:.1em}.actions{grid-template-columns:1fr}.btn{font-size:.82rem}}
+    @media print{
+      @page{margin:15mm}body{padding:0;background:#fff;color:#172a40;font-size:10.5pt}.container{width:100%}.card{border:0;border-radius:0;box-shadow:none}
+      .hero{padding:25px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.hero::before,.hero::after{display:none}.hero-logo-frame{width:62px;height:62px;box-shadow:none}
+      .content{padding:24px 12px}.actions,.toast,.credit{display:none!important}.meta-item,.theme-panel,.event-card,.signature{break-inside:avoid}
+      .theme-panel{print-color-adjust:exact;-webkit-print-color-adjust:exact}.event-card{box-shadow:none}.body-copy>p,.closing p{color:#25364a}
     }
-    @media (max-width:370px) {
-      body { padding:8px 6px 18px; }
-      .hero { padding-inline:15px; }
-      .content { padding-inline:14px; }
-      .eyebrow { font-size:.64rem; letter-spacing:.1em; }
-      .actions { grid-template-columns:1fr; }
-      .btn { font-size:.82rem; }
-    }
-    @media print {
-      @page { margin:15mm; }
-      body { padding:0; background:#fff; color:#172a40; font-size:10.5pt; }
-      .container { width:100%; }
-      .card { border:0; border-radius:0; box-shadow:none; }
-      .hero { padding:25px; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
-      .hero::before,.hero::after { display:none; }
-      .content { padding:24px 12px; }
-      .actions,.toast,.credit { display:none!important; }
-      .meta-item,.theme-panel,.event-card,.signature { break-inside:avoid; }
-      .theme-panel { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
-      .event-card { box-shadow:none; }
-      .body-copy>p,.closing p { color:#25364a; }
-    }
-    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
   <main class="container">
     <article class="card">
       <header class="hero">
+        <div class="hero-logo-frame"><img class="hero-logo" src="/assets/logo-sman18-DAdFFQIi.png" alt="Logo SMAN 18 Batam" /></div>
         <div class="eyebrow">Undangan Resmi · Natal 2026</div>
         <h1>Perayaan Natal<br />Bersama</h1>
         <p class="hero-subtitle">SMAN 18 Batam &amp; SMKN 15 Batam</p>
@@ -136,7 +112,7 @@
       </header>
       <div class="content">
         <header class="letterhead">
-          <div class="seal" aria-hidden="true">✦</div>
+          <div class="seal"><img src="/assets/logo-sman18-DAdFFQIi.png" alt="Logo SMAN 18 Batam" /></div>
           <div>
             <h2>BADAN PENGURUS HARIAN ROHANI KRISTEN</h2>
             <p>Perayaan Natal SMAN 18 Batam &amp; SMKN 15 Batam</p>
@@ -160,30 +136,15 @@
             <div class="event-row"><span class="event-key">Tempat</span><span class="event-value">GBI Bukit Moria MKGR</span></div>
             <div class="event-row"><span class="event-key">Alamat</span><span class="event-value" id="alamat-lokasi">Perumahan MKGR Blok Kekeluargaan No. 23, Kelurahan Kibing, Kecamatan Batu Aji, Kota Batam, Kepulauan Riau 29424</span></div>
             <div class="actions">
-              <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=GBI+Bukit+Moria+MKGR+Perumahan+MKGR+Blok+Kekeluargaan+No.+23+Kibing+Batu+Aji+Batam">
-                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Buka Google Maps
-              </a>
-              <a class="btn btn-pdf" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" target="_blank" rel="noopener noreferrer">
-                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Buka PDF Resmi
-              </a>
-              <a class="btn" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" download>
-                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Unduh PDF
-              </a>
-              <button type="button" class="btn" id="btn-share">
-                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>Bagikan Undangan
-              </button>
-              <button type="button" class="btn" id="btn-salin-alamat">
-                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Salin Alamat
-              </button>
-              <button type="button" class="btn" id="btn-cetak">
-                <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/><path d="M18 12h.01"/></svg>Simpan PDF
-              </button>
+              <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=GBI+Bukit+Moria+MKGR+Perumahan+MKGR+Blok+Kekeluargaan+No.+23+Kibing+Batu+Aji+Batam"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Buka Google Maps</a>
+              <a class="btn btn-pdf" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" target="_blank" rel="noopener noreferrer"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>Buka PDF Resmi</a>
+              <a class="btn" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" download><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Unduh PDF</a>
+              <button type="button" class="btn" id="btn-share"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>Bagikan Undangan</button>
+              <button type="button" class="btn" id="btn-salin-alamat"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Salin Alamat</button>
+              <button type="button" class="btn" id="btn-cetak"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/><path d="M18 12h.01"/></svg>Simpan PDF</button>
             </div>
           </section>
-          <div class="closing">
-            <p>Demikian surat undangan ini kami sampaikan. Atas perhatian dan kehadiran para <strong>ALUMNI SMA N 18 BATAM</strong> kami ucapkan terima kasih.</p>
-            <p class="blessing">TUHAN YESUS MEMBERKATI!</p>
-          </div>
+          <div class="closing"><p>Demikian surat undangan ini kami sampaikan. Atas perhatian dan kehadiran para <strong>ALUMNI SMA N 18 BATAM</strong> kami ucapkan terima kasih.</p><p class="blessing">TUHAN YESUS MEMBERKATI!</p></div>
         </section>
         <footer class="signatures">
           <p>Hormat kami,</p>
@@ -199,30 +160,15 @@
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
-    const toast = document.getElementById('toast');
-    const alamatText = document.getElementById('alamat-lokasi').textContent.trim();
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
-    }
-    document.getElementById('btn-salin-alamat').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(alamatText); showToast('Alamat lokasi berhasil disalin'); }
-      catch { showToast('Clipboard tidak tersedia. Silakan salin alamat secara manual.'); }
+    const toast=document.getElementById('toast');
+    const alamatText=document.getElementById('alamat-lokasi').textContent.trim();
+    function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+    document.getElementById('btn-salin-alamat').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(alamatText);showToast('Alamat lokasi berhasil disalin')}catch{showToast('Clipboard tidak tersedia. Silakan salin alamat secara manual.')}});
+    document.getElementById('btn-share').addEventListener('click',async()=>{
+      const shareData={title:'Undangan Perayaan Natal 2026 — SMAN 18 & SMKN 15 Batam',text:'Mari hadir di Ibadah Perayaan Natal bersama pada Jumat, 18 Desember 2026 pukul 16.30 WIB. Lihat undangan dan PDF resminya:',url:window.location.href};
+      try{if(navigator.share)await navigator.share(shareData);else{await navigator.clipboard.writeText(shareData.url);showToast('Tautan undangan berhasil disalin untuk dibagikan')}}catch(error){if(error.name!=='AbortError')showToast('Undangan belum bisa dibagikan dari browser ini')}
     });
-    document.getElementById('btn-share').addEventListener('click', async () => {
-      const shareData = {
-        title: 'Undangan Perayaan Natal 2026 — SMAN 18 & SMKN 15 Batam',
-        text: 'Mari hadir di Ibadah Perayaan Natal bersama pada Jumat, 18 Desember 2026 pukul 16.30 WIB. Lihat undangan dan PDF resminya:',
-        url: window.location.href,
-      };
-      try {
-        if (navigator.share) await navigator.share(shareData);
-        else { await navigator.clipboard.writeText(shareData.url); showToast('Tautan undangan berhasil disalin untuk dibagikan'); }
-      } catch (error) { if (error.name !== 'AbortError') showToast('Undangan belum bisa dibagikan dari browser ini'); }
-    });
-    document.getElementById('btn-cetak').addEventListener('click', () => window.print());
+    document.getElementById('btn-cetak').addEventListener('click',()=>window.print());
   </script>
 </body>
 </html>
