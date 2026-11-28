@@ -15,7 +15,7 @@ const scrollRevealStyles = `
 const scrollRevealScript = `
 <script>
   (() => {
-    const targets = document.querySelectorAll('.hero, .letterhead, .meta, .recipient, .greeting, .theme-panel, .event-card, .closing, .signatures, .credit');
+    const targets = document.querySelectorAll('.hero, .letterhead, .meta, .recipient, .greeting, .body-copy > p, .theme-panel, .event-card, .closing, .signatures, .credit');
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -46,7 +46,7 @@ const copyStaticSuratPages = {
       cpSync(nestedPdf, resolve(output, pdfName));
     }
 
-    // Add a 500ms fade-up as each invitation section enters the viewport.
+    // Add a 500ms fade-up as each invitation section and body paragraph enters the viewport.
     const invitationHtml = resolve(output, 'undangan-natalsman18batam', 'index.html');
     if (existsSync(invitationHtml)) {
       let html = readFileSync(invitationHtml, 'utf8');
