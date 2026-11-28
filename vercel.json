@@ -6,12 +6,12 @@
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
     {
-      "source": "/undangan-natalsman18batam2026",
-      "destination": "/undangan-natalsman18batam2026/index.html"
+      "source": "/surat",
+      "destination": "/surat/index.html"
     },
     {
-      "source": "/undangan-natalsman18batam2026/(.*)",
-      "destination": "/undangan-natalsman18batam2026/index.html"
+      "source": "/surat/(.*)",
+      "destination": "/surat/$1"
     },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
