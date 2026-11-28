@@ -5,6 +5,14 @@
   "outputDirectory": "dashboard/public",
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.js" },
+    {
+      "source": "/undangan-natalsman18batam2026",
+      "destination": "/undangan-natalsman18batam2026/index.html"
+    },
+    {
+      "source": "/undangan-natalsman18batam2026/(.*)",
+      "destination": "/undangan-natalsman18batam2026/index.html"
+    },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
