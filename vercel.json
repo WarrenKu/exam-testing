@@ -3,7 +3,7 @@
   "version": 2,
   "name": "ujiankita-dashboard",
   "buildCommand": "cd dashboard && npm install && npm run build",
-  "outputDirectory": "dashboard/public",
+  "outputDirectory": "dashboard/dist",
   "rewrites": [
     {
       "source": "/api/(.*)",
