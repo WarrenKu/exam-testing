@@ -9,10 +9,6 @@
       "destination": "/api/index.js"
     },
     {
-      "source": "/surat/(.*\\.pdf)",
-      "destination": "/surat/undangan-natalsman18batam/$1"
-    },
-    {
       "source": "/surat/undangan-natalsman18batam",
       "destination": "/surat/undangan-natalsman18batam/index.html"
     },
