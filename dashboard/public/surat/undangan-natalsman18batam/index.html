@@ -3,543 +3,303 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Undangan Perayaan Natal 2026 — SMAN 18 & SMKN 15 Batam</title>
-  <meta name="description" content="Undangan Ibadah Perayaan Natal SMAN 18 Batam dan SMKN 15 Batam bertema 'Broken Vessels For Your Glory' pada 18 Desember 2026." />
+  <meta name="theme-color" content="#1b365d" />
+  <title>Undangan Perayaan Natal 2026 — SMAN 18 &amp; SMKN 15 Batam</title>
+  <meta name="description" content="Undangan Ibadah Perayaan Natal SMAN 18 Batam dan SMKN 15 Batam bertema Broken Vessels For Your Glory pada 18 Desember 2026." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #0b1320;
-      --bg-mid: #132238;
-      --surface: rgba(255, 255, 255, 0.06);
-      --surface-strong: rgba(255, 255, 255, 0.1);
-      --border: rgba(255, 255, 255, 0.14);
-      --text-main: #f5f7fa;
-      --text-muted: #b8c4d4;
-      --accent-gold: #e6c27a;
-      --accent-crimson: #9e2a2b;
-      --radius-lg: 24px;
-      --radius-md: 16px;
+      --navy: #1b365d;
+      --blue: #005a9c;
+      --sky: #60c1e5;
+      --ice: #a0e0ef;
+      --paper: #f7fbfd;
+      --white: #fff;
+      --ink: #203653;
+      --muted: #61758d;
+      --line: #dce9f0;
+      --radius: 22px;
+      color-scheme: light;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(158, 42, 43, 0.24), transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(230, 194, 122, 0.16), transparent 45%),
-        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #090f18 100%);
-      color: var(--text-main);
+      margin: 0;
+      padding: 38px 18px 60px;
       min-height: 100vh;
-      line-height: 1.65;
-      padding: 32px 16px 56px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 4%, rgba(96, 193, 229, .2), transparent 30rem),
+        radial-gradient(ellipse at 92% 20%, rgba(160, 224, 239, .32), transparent 26rem),
+        var(--paper);
+      font: 16px/1.75 'DM Sans', system-ui, sans-serif;
     }
 
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-    }
-
+    a { color: inherit; }
+    .container { width: min(100%, 820px); margin: 0 auto; }
     .card {
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 36px 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      position: relative;
+      background: var(--white);
+      border: 1px solid rgba(27, 54, 93, .08);
+      border-radius: 28px;
+      box-shadow: 0 28px 80px rgba(27, 54, 93, .13);
     }
-
-    @media (min-width: 640px) {
-      .card {
-        padding: 48px 44px;
-      }
-    }
-
-    .kop-surat {
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 54px 38px 46px;
       text-align: center;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--navy), var(--blue));
     }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      background: rgba(230, 194, 122, 0.12);
-      border: 1px solid rgba(230, 194, 122, 0.28);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+    .hero::before, .hero::after {
+      content: '✦'; position: absolute; z-index: -1; color: rgba(160, 224, 239, .24);
+      font-size: 190px; line-height: 1;
     }
-
-    .kop-surat h1 {
-      font-size: clamp(1.1rem, 2.6vw, 1.45rem);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 6px;
+    .hero::before { top: -68px; left: -38px; transform: rotate(-15deg); }
+    .hero::after { content: '✧'; right: -24px; bottom: -96px; font-size: 260px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      border: 1px solid rgba(160, 224, 239, .48); border-radius: 999px;
+      padding: 7px 15px; color: var(--ice); background: rgba(255,255,255,.07);
+      font-size: .73rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
     }
-
-    .kop-surat .sub-instansi {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      font-weight: 500;
+    .eyebrow::before, .eyebrow::after { content: '✦'; font-size: .72rem; }
+    .hero h1 {
+      max-width: 650px; margin: 23px auto 10px;
+      font: 600 clamp(2.35rem, 7vw, 4.5rem)/1.07 'Playfair Display', Georgia, serif;
+      letter-spacing: -.045em;
     }
-
-    .kop-surat .sekretariat {
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--text-muted);
+    .hero-subtitle { margin: 0; color: #d6f1f8; font-size: clamp(.98rem, 2.4vw, 1.12rem); }
+    .hero-rule { width: 76px; height: 3px; margin: 27px auto 0; border-radius: 4px; background: var(--sky); }
+    .content { padding: 40px clamp(22px, 6vw, 62px) 50px; }
+    .letterhead { display: flex; align-items: center; gap: 18px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+    .seal {
+      display: grid; flex: 0 0 58px; width: 58px; height: 58px; place-items: center;
+      border: 1px solid #c8eaf3; border-radius: 50%; color: var(--blue);
+      background: #effaff; font-size: 1.45rem;
     }
-
-    .meta-grid {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 6px 14px;
-      font-size: 0.92rem;
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      margin-bottom: 28px;
+    .letterhead h2 { margin: 0 0 3px; color: var(--navy); font-size: .95rem; line-height: 1.4; letter-spacing: .045em; }
+    .letterhead p { margin: 0; color: var(--muted); font-size: .86rem; }
+    .letterhead .contact { margin-top: 5px; font-size: .78rem; }
+    .meta {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      margin: 25px 0 34px;
     }
-
-    .meta-label {
-      color: var(--text-muted);
-      font-weight: 500;
+    .meta-item { padding: 13px 15px; border-radius: 14px; background: #f2f9fc; }
+    .meta-label { display: block; margin-bottom: 4px; color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .meta-value { color: var(--navy); font-size: .87rem; font-weight: 700; overflow-wrap: anywhere; }
+    .recipient { margin-bottom: 22px; }
+    .recipient p { margin: 0; color: var(--muted); }
+    .recipient strong { display: block; margin-top: 2px; color: var(--navy); font-size: 1.08rem; letter-spacing: .025em; }
+    .greeting { margin: 0 0 14px; color: var(--blue); font-family: 'Playfair Display', Georgia, serif; font-size: 1.13rem; font-style: italic; }
+    .body-copy > p, .closing p { color: #405671; }
+    .theme-panel {
+      position: relative; overflow: hidden; margin: 28px 0; padding: 30px 22px;
+      text-align: center; border: 1px solid #c5eaf4; border-radius: 18px;
+      background: linear-gradient(135deg, #effaff, #dff5fb);
     }
-
-    .meta-value {
-      color: var(--text-main);
-      font-weight: 600;
-    }
-
-    .tujuan {
-      margin-bottom: 24px;
-    }
-
-    .tujuan p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .tujuan strong {
-      display: block;
-      color: var(--text-main);
-      font-size: 1.08rem;
-      letter-spacing: 0.03em;
-      margin-top: 4px;
-    }
-
-    .salam {
-      font-style: italic;
-      color: var(--accent-gold);
-      margin-bottom: 16px;
-      font-weight: 500;
-    }
-
-    .body-copy p {
-      margin-bottom: 16px;
-      color: #e6ecf5;
-      font-size: 0.98rem;
-    }
-
-    .theme-box {
-      margin: 24px 0 28px;
-      padding: 24px 20px;
-      text-align: center;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, rgba(158, 42, 43, 0.22), rgba(230, 194, 122, 0.12));
-      border: 1px solid rgba(230, 194, 122, 0.3);
-    }
-
-    .theme-caption {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-    }
-
-    .theme-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.65rem, 4.5vw, 2.35rem);
-      font-weight: 700;
-      font-style: italic;
-      color: var(--accent-gold);
-      line-height: 1.2;
-    }
-
-    .detail-acara {
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-
-    .detail-acara h2 {
-      font-size: 0.95rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      margin-bottom: 14px;
-    }
-
-    .detail-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .detail-item {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 8px 12px;
-      font-size: 0.94rem;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
-    }
-
-    .detail-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    @media (max-width: 520px) {
-      .detail-item {
-        grid-template-columns: 1fr;
-        gap: 2px;
-      }
-    }
-
-    .detail-key {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .detail-val {
-      color: var(--text-main);
-      font-weight: 500;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
+    .theme-panel::before { content: '✧'; position: absolute; top: -28px; right: 12px; color: rgba(0,90,156,.1); font-size: 110px; }
+    .theme-caption { position: relative; color: var(--blue); font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .theme-title { position: relative; margin-top: 8px; color: var(--navy); font: italic 600 clamp(1.7rem, 5vw, 2.5rem)/1.2 'Playfair Display', Georgia, serif; }
+    .event-card { margin-top: 30px; padding: 25px; border: 1px solid var(--line); border-radius: 18px; background: #fff; box-shadow: 0 10px 30px rgba(27,54,93,.055); }
+    .event-card h2 { margin: 0 0 17px; color: var(--navy); font-size: .82rem; letter-spacing: .13em; text-transform: uppercase; }
+    .event-row { display: grid; grid-template-columns: 145px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid #edf3f6; font-size: .93rem; }
+    .event-row:last-of-type { border-bottom: 0; }
+    .event-key { color: var(--muted); font-weight: 500; }
+    .event-value { color: var(--navy); font-weight: 700; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      transition: background 0.2s ease, border-color 0.2s ease;
+      display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px;
+      padding: 11px 17px; border: 1px solid #cbdde8; border-radius: 12px;
+      background: var(--white); color: var(--navy); font: 700 .86rem 'DM Sans', sans-serif;
+      text-decoration: none; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
     }
-
-    .btn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(230, 194, 122, 0.45);
-    }
-
-    .btn-primary {
-      background: rgba(230, 194, 122, 0.18);
-      border-color: rgba(230, 194, 122, 0.45);
-      color: var(--accent-gold);
-    }
-
-    .penutup {
-      margin-top: 20px;
-      text-align: center;
-    }
-
-    .berkat {
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent-gold);
-      margin-top: 12px;
-      font-size: 0.98rem;
-    }
-
-    .ttd-section {
-      margin-top: 32px;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .ttd-jabatan-utama {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 24px;
-    }
-
-    .ttd-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 28px;
-      margin-top: 12px;
-    }
-
-    .ttd-box {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .ttd-role {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      margin-bottom: 42px;
-    }
-
-    .ttd-name {
-      font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--text-main);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .ttd-nip {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      margin-top: 4px;
-    }
-
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(27,54,93,.12); background: #f7fcff; }
+    .btn:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
+    .btn-primary { border-color: var(--blue); background: var(--blue); color: var(--white); }
+    .btn-primary:hover { background: var(--navy); }
+    .btn-pdf { border-color: var(--sky); background: #eaf9fd; color: var(--blue); }
+    .closing { margin-top: 30px; text-align: center; }
+    .blessing { margin-top: 14px !important; color: var(--blue) !important; font-weight: 700; letter-spacing: .14em; }
+    .signatures { margin-top: 34px; padding-top: 27px; border-top: 1px solid var(--line); text-align: center; }
+    .signatures > p:first-child { margin-bottom: 3px; color: var(--navy); font-weight: 600; }
+    .signatures-intro { margin: 0 0 22px; color: var(--muted); font-size: .88rem; }
+    .signature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .signature { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: #f8fbfd; }
+    .signature-role { min-height: 48px; color: var(--muted); font-size: .82rem; }
+    .signature-name { margin-top: 10px; color: var(--navy); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+    .signature-detail { margin-top: 4px; color: var(--muted); font-size: .77rem; }
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: #18283e;
-      color: var(--text-main);
-      border: 1px solid rgba(230, 194, 122, 0.45);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 50;
+      position: fixed; z-index: 5; bottom: 22px; left: 50%; max-width: calc(100vw - 32px);
+      padding: 11px 17px; border: 1px solid rgba(160,224,239,.5); border-radius: 999px;
+      transform: translate(-50%, 16px); opacity: 0; pointer-events: none;
+      background: var(--navy); color: white; font-size: .86rem; box-shadow: 0 8px 24px rgba(27,54,93,.2);
+      transition: opacity .2s ease, transform .2s ease;
     }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+    @media (max-width: 600px) {
+      body { padding: 14px 10px 34px; }
+      .card { border-radius: 21px; }
+      .hero { padding: 42px 20px 37px; }
+      .content { padding: 28px 19px 34px; }
+      .letterhead { align-items: flex-start; gap: 12px; }
+      .seal { flex-basis: 46px; width: 46px; height: 46px; font-size: 1.15rem; }
+      .meta { grid-template-columns: 1fr; gap: 8px; margin: 21px 0 28px; }
+      .meta-item { display: grid; grid-template-columns: 82px 1fr; align-items: baseline; gap: 8px; }
+      .meta-label { margin: 0; }
+      .event-card { padding: 19px 16px; }
+      .event-row { grid-template-columns: 1fr; gap: 1px; }
+      .actions { display: grid; grid-template-columns: 1fr; }
+      .btn { width: 100%; }
+      .signature-grid { grid-template-columns: 1fr; }
+      .signature-role { min-height: 0; }
     }
-
     @media print {
-      body {
-        background: #ffffff;
-        color: #111111;
-        padding: 0;
-      }
-      .card {
-        box-shadow: none;
-        border: none;
-        background: #ffffff;
-        color: #111111;
-        padding: 16px;
-      }
-      .actions, .toast {
-        display: none;
-      }
-      .kop-surat .sub-instansi,
-      .kop-surat .sekretariat,
-      .meta-label,
-      .tujuan p,
-      .detail-key,
-      .ttd-jabatan-utama,
-      .ttd-role,
-      .ttd-nip {
-        color: #444444;
-      }
-      .meta-value,
-      .tujuan strong,
-      .body-copy p,
-      .detail-val,
-      .ttd-name {
-        color: #111111;
-      }
-      .theme-title,
-      .salam,
-      .berkat,
-      .detail-acara h2 {
-        color: #7c2d12;
-      }
-      .meta-grid,
-      .detail-acara,
-      .theme-box,
-      .ttd-box {
-        background: #fafafa;
-        border-color: #dddddd;
-      }
+      @page { margin: 15mm; }
+      body { padding: 0; background: #fff; color: #172a40; font-size: 10.5pt; }
+      .container { width: 100%; }
+      .card { border: 0; border-radius: 0; box-shadow: none; }
+      .hero { padding: 25px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .hero::before, .hero::after { display: none; }
+      .content { padding: 24px 12px; }
+      .actions, .toast { display: none !important; }
+      .meta-item, .theme-panel, .event-card, .signature { break-inside: avoid; }
+      .theme-panel { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .event-card { box-shadow: none; }
+      .body-copy > p, .closing p { color: #25364a; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
   <main class="container">
     <article class="card">
-      <header class="kop-surat">
-        <div class="badge">Undangan Resmi • Natal 2026</div>
-        <h1>BADAN PENGURUS HARIAN ROHANI KRISTEN</h1>
-        <p class="sub-instansi">Perayaan Natal SMAN 18 Batam &amp; SMKN 15 Batam</p>
-        <p class="sekretariat">
-          Sekretariat: Perumahan Taman Cipta Asri Kel. Tembesi, Kec. Sagulung, Batam<br />
-          Telp: 0813-6470-4136 • 0822-5616-7325
-        </p>
+      <header class="hero">
+        <div class="eyebrow">Undangan Resmi · Natal 2026</div>
+        <h1>Perayaan Natal<br />Bersama</h1>
+        <p class="hero-subtitle">SMAN 18 Batam &amp; SMKN 15 Batam</p>
+        <div class="hero-rule" aria-hidden="true"></div>
       </header>
 
-      <section class="meta-grid" aria-label="Informasi Surat">
-        <span class="meta-label">Nomor</span>
-        <span class="meta-value">: 01/C/ROHKRIS-SMAN18/SMKN15/26</span>
+      <div class="content">
+        <header class="letterhead">
+          <div class="seal" aria-hidden="true">✦</div>
+          <div>
+            <h2>BADAN PENGURUS HARIAN ROHANI KRISTEN</h2>
+            <p>Perayaan Natal SMAN 18 Batam &amp; SMKN 15 Batam</p>
+            <p class="contact">Sekretariat: Perumahan Taman Cipta Asri, Kel. Tembesi, Kec. Sagulung, Batam<br />Telp: 0813-6470-4136 · 0822-5616-7325</p>
+          </div>
+        </header>
 
-        <span class="meta-label">Hal</span>
-        <span class="meta-value">: Undangan Ibadah Perayaan Natal SMAN 18 dan SMK N 15 Batam</span>
+        <section class="meta" aria-label="Informasi surat">
+          <div class="meta-item"><span class="meta-label">Nomor</span><span class="meta-value">01/C/ROHKRIS-SMAN18/SMKN15/26</span></div>
+          <div class="meta-item"><span class="meta-label">Perihal</span><span class="meta-value">Undangan Ibadah Perayaan Natal</span></div>
+          <div class="meta-item"><span class="meta-label">Lampiran</span><span class="meta-value">—</span></div>
+        </section>
 
-        <span class="meta-label">Lampiran</span>
-        <span class="meta-value">: —</span>
-      </section>
+        <section class="recipient">
+          <p>Kepada Yth,</p>
+          <strong>ALUMNI SMA N 18 BATAM</strong>
+        </section>
 
-      <section class="tujuan">
-        <p>Kepada Yth,</p>
-        <strong>ALUMNI SMA N 18 BATAM</strong>
-      </section>
+        <section class="body-copy">
+          <p class="greeting">Salam Sejahtera Dalam Kasih Kristus Yesus Tuhan Kita!</p>
+          <p>Puji syukur mari kita panjatkan kepada Tuhan Yang Maha Esa, karena atas berkat dan karunia-Nya lah kita sehat sampai dengan penghujung tahun 2026 ini. Maka dari itu, melalui surat ini kami dengan rendah hati mengundang para <strong>ALUMNI SMA N 18 BATAM</strong> untuk menghadiri Ibadah Perayaan Natal SMA N 18 dan SMK N 15 Batam.</p>
 
-      <p class="salam">Salam Sejahtera Dalam Kasih Kristus Yesus Tuhan Kita!</p>
-
-      <section class="body-copy">
-        <p>
-          Puji syukur mari kita panjatkan kepada Tuhan Yang Maha Esa, karena atas berkat dan karunia-Nya lah kita sehat sampai dengan penghujung tahun 2026 ini. Maka dari itu, melalui surat ini kami dengan rendah hati mengundang para <strong>ALUMNI SMA N 18 BATAM</strong> untuk menghadiri Ibadah Perayaan Natal SMA N 18 dan SMK N 15 Batam.
-        </p>
-
-        <div class="theme-box">
-          <div class="theme-caption">Tema Perayaan Natal</div>
-          <div class="theme-title">"Broken Vessels For Your Glory"</div>
-        </div>
-
-        <div class="detail-acara">
-          <h2>Waktu &amp; Tempat Pelaksanaan</h2>
-          <div class="detail-list">
-            <div class="detail-item">
-              <span class="detail-key">Hari / Tanggal</span>
-              <span class="detail-val">Jumat, 18 Desember 2026</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-key">Waktu</span>
-              <span class="detail-val">16.30 WIB – Selesai</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-key">Tempat</span>
-              <span class="detail-val">GBI Bukit Moria MKGR</span>
-            </div>
-            <div class="detail-item">
-              <span class="detail-key">Alamat</span>
-              <span class="detail-val" id="alamat-lokasi">Perumahan MKGR Blok Kekeluargaan No. 23, Kelurahan Kibing, Kecamatan Batu Aji, Kota Batam, Kepulauan Riau 29424</span>
-            </div>
+          <div class="theme-panel">
+            <div class="theme-caption">Tema Perayaan Natal</div>
+            <div class="theme-title">“Broken Vessels For Your Glory”</div>
           </div>
 
-          <div class="actions">
-            <a
-              class="btn btn-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-              href="https://www.google.com/maps/search/?api=1&query=GBI+Bukit+Moria+MKGR+Perumahan+MKGR+Blok+Kekeluargaan+No.+23+Kibing+Batu+Aji+Batam"
-            >
-              Buka di Google Maps
-            </a>
-            <button type="button" class="btn" id="btn-salin-alamat">
-              Salin Alamat
-            </button>
-            <button type="button" class="btn" id="btn-cetak">
-              Cetak / Simpan PDF
-            </button>
+          <section class="event-card" aria-labelledby="event-heading">
+            <h2 id="event-heading">Waktu &amp; Tempat Pelaksanaan</h2>
+            <div class="event-row"><span class="event-key">Hari / Tanggal</span><span class="event-value">Jumat, 18 Desember 2026</span></div>
+            <div class="event-row"><span class="event-key">Waktu</span><span class="event-value">16.30 WIB – Selesai</span></div>
+            <div class="event-row"><span class="event-key">Tempat</span><span class="event-value">GBI Bukit Moria MKGR</span></div>
+            <div class="event-row"><span class="event-key">Alamat</span><span class="event-value" id="alamat-lokasi">Perumahan MKGR Blok Kekeluargaan No. 23, Kelurahan Kibing, Kecamatan Batu Aji, Kota Batam, Kepulauan Riau 29424</span></div>
+            <div class="actions">
+              <a class="btn btn-primary" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=GBI+Bukit+Moria+MKGR+Perumahan+MKGR+Blok+Kekeluargaan+No.+23+Kibing+Batu+Aji+Batam">📍 Buka Google Maps</a>
+              <a class="btn btn-pdf" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" target="_blank" rel="noopener noreferrer">📄 Buka PDF Resmi</a>
+              <a class="btn" href="Surat%20Undangan%20Natal%20SMA%20N%2018%20%26%20SMK%20N%2015%20BATAM.pdf" download>⬇ Unduh PDF</a>
+              <button type="button" class="btn" id="btn-share">↗ Bagikan Undangan</button>
+              <button type="button" class="btn" id="btn-salin-alamat">Salin Alamat</button>
+              <button type="button" class="btn" id="btn-cetak">Cetak / Simpan PDF</button>
+            </div>
+          </section>
+
+          <div class="closing">
+            <p>Demikian surat undangan ini kami sampaikan. Atas perhatian dan kehadiran para <strong>ALUMNI SMA N 18 BATAM</strong> kami ucapkan terima kasih.</p>
+            <p class="blessing">TUHAN YESUS MEMBERKATI!</p>
           </div>
-        </div>
+        </section>
 
-        <div class="penutup">
-          <p>
-            Demikian surat undangan ini kami sampaikan. Atas perhatian dan kehadiran para <strong>ALUMNI SMA N 18 BATAM</strong> kami ucapkan terima kasih.
-          </p>
-          <p class="berkat">TUHAN YESUS MEMBERKATI!</p>
-        </div>
-      </section>
-
-      <footer class="ttd-section">
-        <p>Hormat kami,</p>
-        <p class="ttd-jabatan-utama">
-          Panitia Natal Bersama SMA N 18 BATAM dan SMK N 15 Batam<br />
-          Guru Agama Kristen SMA N 18 BATAM dan SMK N 15 Batam
-        </p>
-
-        <div class="ttd-grid">
-          <div class="ttd-box">
-            <div class="ttd-role">Guru Agama Kristen / Pembina</div>
-            <div class="ttd-name">Patarida Malau, S.Pd</div>
-            <div class="ttd-nip">NIP: 19790623202321100</div>
+        <footer class="signatures">
+          <p>Hormat kami,</p>
+          <p class="signatures-intro">Panitia Natal Bersama SMA N 18 BATAM dan SMK N 15 Batam<br />Guru Agama Kristen SMA N 18 BATAM dan SMK N 15 Batam</p>
+          <div class="signature-grid">
+            <div class="signature">
+              <div class="signature-role">Guru Agama Kristen / Pembina</div>
+              <div class="signature-name">Patarida Malau, S.Pd</div>
+              <div class="signature-detail">NIP: 19790623202321100</div>
+            </div>
+            <div class="signature">
+              <div class="signature-role">Ketua Panitia Natal</div>
+              <div class="signature-name">Gloria Nifilinias Harefa</div>
+              <div class="signature-detail">Panitia Natal SMAN 18 &amp; SMKN 15 Batam</div>
+            </div>
           </div>
-
-          <div class="ttd-box">
-            <div class="ttd-role">Ketua Panitia Natal</div>
-            <div class="ttd-name">Gloria Nifilinias Harefa</div>
-            <div class="ttd-nip">Panitia Natal SMAN 18 &amp; SMKN 15 Batam</div>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      </div>
     </article>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
     const toast = document.getElementById('toast');
-    const btnSalin = document.getElementById('btn-salin-alamat');
-    const btnCetak = document.getElementById('btn-cetak');
     const alamatText = document.getElementById('alamat-lokasi').textContent.trim();
-
     function showToast(message) {
       toast.textContent = message;
       toast.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.remove('show');
-      }, 2400);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
-    btnSalin.addEventListener('click', async () => {
+    document.getElementById('btn-salin-alamat').addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(alamatText);
         showToast('Alamat lokasi berhasil disalin');
       } catch {
-        showToast('Gagal menyalin otomatis, silakan blok alamatnya');
+        showToast('Clipboard tidak tersedia. Silakan salin alamat secara manual.');
       }
     });
 
-    btnCetak.addEventListener('click', () => {
-      window.print();
+    document.getElementById('btn-share').addEventListener('click', async () => {
+      const shareData = {
+        title: 'Undangan Perayaan Natal 2026 — SMAN 18 & SMKN 15 Batam',
+        text: 'Mari hadir di Ibadah Perayaan Natal bersama pada Jumat, 18 Desember 2026 pukul 16.30 WIB. Lihat undangan dan PDF resminya:',
+        url: window.location.href,
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(shareData.url);
+          showToast('Tautan undangan berhasil disalin untuk dibagikan');
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') showToast('Undangan belum bisa dibagikan dari browser ini');
+      }
     });
+
+    document.getElementById('btn-cetak').addEventListener('click', () => window.print());
   </script>
 </body>
 </html>
